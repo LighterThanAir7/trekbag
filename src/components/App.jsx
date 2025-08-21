@@ -3,11 +3,14 @@ import Footer from "./Footer.jsx";
 import ItemList from "./ItemList.jsx";
 import Sidebar from "./Sidebar.jsx";
 import Header from "./Header.jsx";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {initialItems} from "../constants/constants.js";
 
 function App() {
-  const [items, setItems] = useState(initialItems);
+  // Only run once, not accessing local storage on each rerender
+  const [items, setItems] = useState(
+    () => JSON.parse(localStorage.getItem("items")) || initialItems
+  );
 
   const handleAddItem = (newItemText) => {
     const newItem = {
@@ -60,6 +63,10 @@ function App() {
   const handleRemoveAllItems = () => {
     setItems([]);
   };
+
+  useEffect(() => {
+    localStorage.setItem('items', JSON.stringify(items));
+  }, [items]);
 
   return (
     <>
