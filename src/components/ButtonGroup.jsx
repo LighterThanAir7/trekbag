@@ -1,22 +1,28 @@
 import Button from "./Button.jsx";
+import {useItemsStore} from "../stores/itemsStore.js";
 
-export default function ButtonGroup({ onMarkAllAsComplete, onMarkAllAsIncomplete, onResetToInitial, onRemoveAllItems }) {
+export default function ButtonGroup() {
+  const markAllAsComplete = useItemsStore(state => state.markAllAsComplete);
+  const markAllAsIncomplete = useItemsStore(state => state.markAllAsIncomplete);
+  const resetToInitial = useItemsStore(state => state.resetToInitial);
+  const removeAllItems = useItemsStore(state => state.removeAllItems);
+
   const secondaryButtons = [
     {
       text: "Mark all as complete",
-      onClick: onMarkAllAsComplete,
+      onClick: markAllAsComplete,
     },
     {
       text: "Mark all as incomplete",
-      onClick: onMarkAllAsIncomplete,
+      onClick: markAllAsIncomplete,
     },
     {
       text: "Reset to initial",
-      onClick: onResetToInitial,
+      onClick: resetToInitial,
     },
     {
       text: "Remove all items",
-      onClick: onRemoveAllItems,
+      onClick: removeAllItems,
     }
   ];
 

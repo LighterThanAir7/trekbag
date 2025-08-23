@@ -1,5 +1,6 @@
 import Select from "react-select";
 import {useMemo, useState} from "react";
+import {useItemsStore} from "../stores/itemsStore.js";
 
 const sortingOptions = [
   {
@@ -16,8 +17,11 @@ const sortingOptions = [
   },
 ]
 
-export default function ItemList ({ items, handleToggleItem, handleDeleteItem }) {
-  const [sortBy, setSortBy] = useState(null);
+export default function ItemList () {
+  const [sortBy, setSortBy] = useState("default");
+  const items = useItemsStore(state => state.items);
+  const toggleItem = useItemsStore(state => state.toggleItem);
+  const deleteItem = useItemsStore(state => state.deleteItem);
 
   const sortedItems = useMemo(() => [...items].sort((a, b) => {
     if (sortBy === 'packed') {
@@ -47,8 +51,8 @@ export default function ItemList ({ items, handleToggleItem, handleDeleteItem })
           <Item
             key={item.id}
             item={item}
-            onToggleItem={handleToggleItem}
-            onDeleteItem={handleDeleteItem}
+            onToggleItem={toggleItem}
+            onDeleteItem={deleteItem}
           />
         );
       })}

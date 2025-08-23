@@ -1,24 +1,14 @@
 import AddItemForm from "./AddItemForm.jsx";
 import ButtonGroup from "./ButtonGroup.jsx";
+import {useItemsStore} from "../stores/itemsStore.js";
 
-export default function Sidebar(
-  {
-    handleAddItem,
-    handleMarkAllAsComplete,
-    handleMarkAllAsIncomplete,
-    handleResetToInitial,
-    handleRemoveAllItems
-  })
-{
+export default function Sidebar() {
+  const addItem = useItemsStore(state => state.addItem);
+
   return (
     <div className="sidebar">
-      <AddItemForm onAddItem={handleAddItem} />
-      <ButtonGroup
-        onMarkAllAsComplete={handleMarkAllAsComplete}
-        onMarkAllAsIncomplete={handleMarkAllAsIncomplete}
-        onResetToInitial={handleResetToInitial}
-        onRemoveAllItems={handleRemoveAllItems}
-      />
+      <AddItemForm onAddItem={addItem}/>
+      <ButtonGroup />
     </div>
   )
 }
